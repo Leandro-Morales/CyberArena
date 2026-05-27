@@ -1,0 +1,42 @@
+<section id="section-calendar" class="section hidden">
+  <div class="calendar-module-container">
+    <div class="page-header">
+      <h1 class="page-title"><i class="fas fa-calendar-alt"></i> Calendario de Eventos</h1>
+      <p class="page-subtitle">Gestiona tus torneos, entrenamientos y actividades de la arena.</p>
+    </div>
+    
+    <div id="cal-stats-region"></div>
+    
+    <div class="calendar-card">
+      <div class="calendar-header">
+        <div class="calendar-month-year" id="cal-month-year"></div>
+        <div class="calendar-nav">
+          <button class="cal-nav-btn" id="btn-prev" title="Mes anterior"><i class="fas fa-chevron-left"></i></button>
+          <button class="cal-nav-btn today-btn" id="btn-today">● Hoy</button>
+          <button class="cal-nav-btn" id="btn-next" title="Mes siguiente"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+      
+      <div id="cal-filters-region"></div>
+      
+      <div id="cal-grid-wrapper" class="calendar-grid-wrapper">
+        <div class="calendar-weekdays">
+          <div class="weekday-label">Lun</div>
+          <div class="weekday-label">Mar</div>
+          <div class="weekday-label">Mié</div>
+          <div class="weekday-label">Jue</div>
+          <div class="weekday-label">Vie</div>
+          <div class="weekday-label weekend">Sáb</div>
+          <div class="weekday-label weekend">Dom</div>
+        </div>
+        <div class="calendar-grid" id="cal-grid"></div>
+      </div>
+      
+      <div id="selected-date-region"></div>
+      <div id="cal-error-region"></div>
+      <div id="cal-legend-region"></div>
+    </div>
+    
+    <div id="cal-upcoming-region" class="upcoming-section"></div>
+  </div>
+</section>

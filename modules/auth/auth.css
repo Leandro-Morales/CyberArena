@@ -1,0 +1,17 @@
+/* =============== AUTH MODALS =============== */
+.login-roles { margin-bottom: 16px; }
+.login-roles p { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 8px; }
+.login-roles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn-role {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  color: var(--text); padding: 9px 18px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700; font-size: 0.9rem;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  transition: all var(--transition);
+}
+.btn-role:hover { border-color: var(--pink); color: var(--pink); }
+.btn-role.admin:hover { border-color: var(--yellow); color: var(--yellow); }

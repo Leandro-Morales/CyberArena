@@ -1,0 +1,28 @@
+<section id="section-rankings" class="section hidden">
+  <div class="page-header">
+    <h1 class="page-title"><i class="fas fa-chart-bar"></i> Rankings Globales</h1>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="RankingsModule.filterRankings('global', this)">Global</button>
+      <button class="filter-btn" onclick="RankingsModule.filterRankings('valorant', this)">Valorant</button>
+      <button class="filter-btn" onclick="RankingsModule.filterRankings('cs2', this)">CS2</button>
+      <button class="filter-btn" onclick="RankingsModule.filterRankings('lol', this)">LoL</button>
+    </div>
+  </div>
+  <div class="rankings-podium" id="rankings-podium"></div>
+  <div class="rankings-table-wrap">
+    <table class="rankings-table" id="rankings-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>Equipo</th>
+          <th>Juego</th>
+          <th>Victorias</th>
+          <th>Puntos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="rankings-tbody"></tbody>
+    </table>
+  </div>
+</section>

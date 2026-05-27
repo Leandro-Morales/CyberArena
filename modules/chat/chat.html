@@ -1,0 +1,30 @@
+<section id="section-chat" class="section hidden">
+  <div class="page-header">
+    <h1 class="page-title"><i class="fas fa-comments"></i> Chat Gamer</h1>
+  </div>
+  <div class="chat-layout">
+    <div class="chat-sidebar">
+      <div class="chat-search"><input type="text" placeholder="Buscar chats..." /></div>
+      <div class="chat-list" id="chat-list"></div>
+    </div>
+    <div class="chat-main">
+      <div class="chat-header" id="chat-header"></div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-bar">
+        <div class="emoji-bar">
+          <button onclick="ChatModule.insertEmoji('😂')">😂</button>
+          <button onclick="ChatModule.insertEmoji('🎮')">🎮</button>
+          <button onclick="ChatModule.insertEmoji('🔥')">🔥</button>
+          <button onclick="ChatModule.insertEmoji('👑')">👑</button>
+          <button onclick="ChatModule.insertEmoji('⚡')">⚡</button>
+          <button onclick="ChatModule.insertEmoji('💀')">💀</button>
+          <button onclick="ChatModule.insertEmoji('🏆')">🏆</button>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter') ChatModule.sendChatMessage()" />
+          <button class="btn-primary" onclick="ChatModule.sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

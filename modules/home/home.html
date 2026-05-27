@@ -1,0 +1,56 @@
+<section id="section-home" class="section active">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow pink"></div>
+      <div class="hero-glow blue"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-fire"></i> TEMPORADA 2025 EN VIVO</div>
+      <h1 class="hero-title">DOMINA LA<br /><span class="gradient-text">ARENA DIGITAL</span></h1>
+      <p class="hero-sub">Compite en torneos de alto nivel, asciende en los rankings y gana premios reales. La plataforma eSports más avanzada de Latinoamérica.</p>
+      <div class="hero-actions">
+        <button class="btn-primary btn-large" onclick="navigate('tournaments')">
+          <i class="fas fa-rocket"></i> Unirse Ahora
+        </button>
+        <button class="btn-outline btn-large" onclick="navigate('tournaments')">
+          <i class="fas fa-trophy"></i> Ver Torneos
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-num" id="hs-tournaments">0</span><span class="hstat-label">Torneos</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-num" id="hs-players">0</span><span class="hstat-label">Jugadores</span></div>
+        <div class="hstat-divider"></div>
+        <div class="hstat"><span class="hstat-num" id="hs-prize">$0</span><span class="hstat-label">En premios</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="hcf-badge live"><span class="pulse-dot"></span>EN VIVO</div>
+        <div class="hcf-game">⚡ VALORANT CUP</div>
+        <div class="hcf-prize">$10,000</div>
+        <div class="hcf-players"><i class="fas fa-users"></i> 28/32 jugadores</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats-grid" id="home-stats-grid"></div>
+
+  <!-- Featured Tournaments -->
+  <div class="section-header">
+    <h2 class="section-title"><i class="fas fa-fire"></i> Torneos Destacados</h2>
+    <button class="btn-text" onclick="navigate('tournaments')">Ver todos <i class="fas fa-arrow-right"></i></button>
+  </div>
+  <div class="tournaments-grid" id="home-tournaments-grid"></div>
+
+  <!-- Top Players -->
+  <div class="section-header" style="margin-top:3rem">
+    <h2 class="section-title"><i class="fas fa-crown"></i> Top Jugadores</h2>
+    <button class="btn-text" onclick="navigate('rankings')">Ver ranking <i class="fas fa-arrow-right"></i></button>
+  </div>
+  <div class="top-players-row" id="home-top-players"></div>
+</section>

@@ -1,0 +1,27 @@
+<!-- Este módulo no tiene una sección en el main, pero contiene los modales de autenticación -->
+<div id="auth-modals">
+  <!-- Login Modal -->
+  <div id="modal-login" class="modal hidden">
+    <div class="modal-header">
+      <span class="modal-icon"><i class="fas fa-gamepad"></i></span>
+      <h2>Iniciar Sesión</h2>
+      <button class="modal-close" onclick="closeModal('modal-login')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nickname / Email</label>
+        <input type="text" id="login-user" placeholder="tu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="login-pass" placeholder="••••••••" />
+      </div>
+      <div class="login-roles">
+        <p>Modo demo:</p>
+        <button class="btn-role" onclick="AuthModule.loginAs('player')"><i class="fas fa-user"></i> Jugador</button>
+        <button class="btn-role admin" onclick="AuthModule.loginAs('admin')"><i class="fas fa-crown"></i> Admin</button>
+      </div>
+      <button class="btn-primary full-width" onclick="AuthModule.loginAs('player')">Entrar</button>
+    </div>
+  </div>
+</div>

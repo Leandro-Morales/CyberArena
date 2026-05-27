@@ -1,0 +1,35 @@
+<section id="section-profile" class="section hidden">
+  <div class="profile-layout">
+    <div class="profile-sidebar">
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="profile-avatar">?</div>
+        <div class="profile-level-badge" id="profile-level">1</div>
+      </div>
+      <h2 class="profile-name" id="profile-name">Invitado</h2>
+      <div class="profile-role-badge" id="profile-role-badge">Jugador</div>
+      <div class="profile-xp-bar">
+        <div class="xp-label"><span>XP</span><span id="profile-xp-val">0 / 1000</span></div>
+        <div class="xp-track"><div class="xp-fill" id="profile-xp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="profile-actions">
+        <button class="btn-outline" onclick="openModal('modal-report')"><i class="fas fa-flag"></i> Reportar</button>
+        <button class="btn-primary" onclick="navigate('rewards')"><i class="fas fa-gift"></i> Recompensas</button>
+      </div>
+    </div>
+    <div class="profile-main">
+      <div class="profile-stats-grid" id="profile-stats-grid"></div>
+      <div class="profile-games-section">
+        <h3>Juegos Favoritos</h3>
+        <div class="profile-games" id="profile-games"></div>
+      </div>
+      <div class="profile-recent">
+        <h3>Partidas Recientes</h3>
+        <div id="profile-recent-matches"></div>
+      </div>
+      <div class="profile-badges-mini">
+        <h3>Insignias</h3>
+        <div id="profile-badges-mini"></div>
+      </div>
+    </div>
+  </div>
+</section>

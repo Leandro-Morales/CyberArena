@@ -1,0 +1,77 @@
+/* =============== REWARDS =============== */
+.rewards-profile-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 32px;
+  display: flex; align-items: center; gap: 28px;
+  flex-wrap: wrap;
+}
+.rpc-level {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--blue));
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 0 24px var(--pink-glow);
+}
+.rpc-level-num { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; font-weight: 900; }
+.rpc-level-label { font-size: 0.65rem; letter-spacing: 1px; opacity: 0.8; }
+.rpc-info { flex: 1; min-width: 200px; }
+.rpc-name { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
+.rpc-xp-bar { margin-top: 10px; }
+.xp-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 6px; }
+.xp-track { height: 8px; background: var(--dark-4); border-radius: 4px; overflow: hidden; }
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--blue));
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+.rpc-stats { display: flex; gap: 24px; flex-wrap: wrap; }
+.rpc-stat { text-align: center; }
+.rpc-stat-val { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; font-weight: 900; color: var(--pink); }
+.rpc-stat-lbl { font-size: 0.72rem; color: var(--text-dim); }
+.badges-grid {
+  display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.badge-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  text-align: center;
+  min-width: 100px;
+  transition: all var(--transition);
+  cursor: default;
+}
+.badge-item.unlocked { border-color: rgba(255,215,0,0.4); box-shadow: 0 0 12px rgba(255,215,0,0.1); }
+.badge-item.locked { opacity: 0.4; filter: grayscale(1); }
+.badge-icon { font-size: 2rem; display: block; margin-bottom: 8px; }
+.badge-name { font-size: 0.78rem; font-weight: 700; }
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.reward-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.reward-card.available {
+  border-color: rgba(0,255,136,0.3);
+  box-shadow: 0 0 20px rgba(0,255,136,0.06);
+}
+.reward-card.locked { opacity: 0.5; }
+.reward-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.reward-name { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+.reward-req { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 16px; }
+.reward-pts { font-family: 'Orbitron', sans-serif; color: var(--yellow); font-weight: 900; margin-bottom: 14px; }
+.reward-header { background: linear-gradient(135deg, rgba(255,215,0,0.08), transparent); }

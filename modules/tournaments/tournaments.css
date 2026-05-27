@@ -1,0 +1,50 @@
+/* =============== TOURNAMENTS GRID =============== */
+.tournaments-grid.full {
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  padding: 0;
+}
+
+/* =============== GAME FILTER =============== */
+.game-filter {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.game-chip {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 0.85rem; font-weight: 600;
+  transition: all var(--transition);
+  display: flex; align-items: center; gap: 6px;
+}
+.game-chip.active, .game-chip:hover {
+  background: rgba(255,92,186,0.15);
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* =============== TOURNAMENT DETAIL MODAL =============== */
+.tournament-bracket-mini {
+  display: grid; gap: 12px;
+}
+.tb-round { margin-bottom: 16px; }
+.tb-round-title { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 8px; }
+.tb-matches { display: flex; gap: 10px; flex-wrap: wrap; }
+.tb-match {
+  background: var(--dark-4);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem; font-weight: 600;
+  min-width: 160px;
+}
+.tb-vs { color: var(--text-dim); margin: 0 6px; }
+.tournament-players-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.tpl-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--glass);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 0.88rem;
+}

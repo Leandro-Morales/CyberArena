@@ -1,0 +1,23 @@
+:root {
+  --pink: #FF5CBA;
+  --blue: #2B00FF;
+  --pink-glow: rgba(255, 92, 186, 0.4);
+  --blue-glow: rgba(43, 0, 255, 0.4);
+  --cyan: #00F5FF;
+  --green: #00FF88;
+  --yellow: #FFD700;
+  --red: #FF3366;
+  --dark: #050510;
+  --dark-2: #0A0A1F;
+  --dark-3: #0F0F2D;
+  --dark-4: #141430;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --text: #E8E8FF;
+  --text-dim: rgba(232,232,255,0.5);
+  --sidebar-w: 260px;
+  --topbar-h: 64px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.25s cubic-bezier(.4,0,.2,1);
+}

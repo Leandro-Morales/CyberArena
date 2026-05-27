@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberArena — Plataforma eSports Profesional</title>
+  
+  <!-- CSS Base -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+
+  <!-- CSS Módulos -->
+  <link rel="stylesheet" href="modules/home/home.css" />
+  <link rel="stylesheet" href="modules/auth/auth.css" />
+  <link rel="stylesheet" href="modules/tournaments/tournaments.css" />
+  <link rel="stylesheet" href="modules/rewards/rewards.css" />
+  <link rel="stylesheet" href="modules/profile/profile.css" />
+  <link rel="stylesheet" href="modules/admin/admin.css" />
+  <link rel="stylesheet" href="modules/chat/chat.css" />
+  <link rel="stylesheet" href="modules/seats/seats.css" />
+  <link rel="stylesheet" href="modules/parking/parking.css" />
+  <link rel="stylesheet" href="modules/matches/matches.css" />
+  <link rel="stylesheet" href="modules/rankings/rankings.css" />
+  <link rel="stylesheet" href="modules/teams/teams.css" />
+  <link rel="stylesheet" href="modules/calendar/calendar.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ====== OVERLAY MODALS ====== -->
+  <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+  <!-- Global Modals (Shell) -->
+  
+  <!-- Report Modal -->
+  <div id="modal-report" class="modal hidden">
+    <div class="modal-header">
+      <span class="modal-icon red"><i class="fas fa-flag"></i></span>
+      <h2>Reportar Usuario</h2>
+      <button class="modal-close" onclick="closeModal('modal-report')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Usuario reportado</label>
+        <input type="text" id="report-user" placeholder="Nickname del jugador" />
+      </div>
+      <div class="form-group">
+        <label>Motivo</label>
+        <select id="report-reason">
+          <option value="">Seleccionar motivo...</option>
+          <option value="toxic">Toxicidad / Lenguaje ofensivo</option>
+          <option value="cheat">Trampas / Cheating</option>
+          <option value="spam">Spam</option>
+          <option value="afk">AFK intencional</option>
+          <option value="other">Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea id="report-desc" placeholder="Describe lo ocurrido..."></textarea>
+      </div>
+      <button class="btn-danger full-width" onclick="submitReport()"><i class="fas fa-paper-plane"></i> Enviar Reporte</button>
+    </div>
+  </div>
+
+  <!-- Tournament Detail Modal -->
+  <div id="modal-tournament" class="modal modal-wide hidden">
+    <div class="modal-header">
+      <span class="modal-icon"><i class="fas fa-trophy"></i></span>
+      <h2 id="modal-tournament-title">Torneo</h2>
+      <button class="modal-close" onclick="closeModal('modal-tournament')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modal-tournament-body"></div>
+  </div>
+
+  <!-- Reward Modal -->
+  <div id="modal-reward" class="modal hidden">
+    <div class="modal-header reward-header">
+      <span class="modal-icon gold"><i class="fas fa-star"></i></span>
+      <h2>¡Recompensa Desbloqueada!</h2>
+      <button class="modal-close" onclick="closeModal('modal-reward')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body text-center" id="modal-reward-body"></div>
+  </div>
+
+  <!-- Parking Ticket Modal -->
+  <div id="modal-ticket" class="modal hidden">
+    <div class="modal-header">
+      <span class="modal-icon green"><i class="fas fa-ticket-alt"></i></span>
+      <h2>Ticket de Estacionamiento</h2>
+      <button class="modal-close" onclick="closeModal('modal-ticket')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body text-center" id="modal-ticket-body"></div>
+  </div>
+
+  <!-- Create Tournament Modal (Admin) -->
+  <div id="modal-create-tournament" class="modal hidden">
+    <div class="modal-header">
+      <span class="modal-icon"><i class="fas fa-plus-circle"></i></span>
+      <h2>Crear Torneo</h2>
+      <button class="modal-close" onclick="closeModal('modal-create-tournament')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nombre del Torneo</label>
+        <input type="text" id="ct-name" placeholder="Ej: Cyber Championship 2025" />
+      </div>
+      <div class="form-group">
+        <label>Juego</label>
+        <select id="ct-game">
+          <option>Valorant</option>
+          <option>CS2</option>
+          <option>League of Legends</option>
+          <option>Fortnite</option>
+          <option>Apex Legends</option>
+          <option>FIFA 25</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Premio ($)</label>
+          <input type="number" id="ct-prize" placeholder="5000" />
+        </div>
+        <div class="form-group">
+          <label>Cupos</label>
+          <input type="number" id="ct-slots" placeholder="32" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="date" id="ct-date" />
+      </div>
+      <button class="btn-primary full-width" onclick="TournamentsModule.createTournament()"><i class="fas fa-rocket"></i> Crear Torneo</button>
+    </div>
+  </div>
+
+  <!-- Login Modal (Auth Module) -->
+  <div id="modal-login" class="modal hidden">
+    <div class="modal-header">
+      <span class="modal-icon"><i class="fas fa-gamepad"></i></span>
+      <h2>Iniciar Sesión</h2>
+      <button class="modal-close" onclick="closeModal('modal-login')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Nickname / Email</label>
+        <input type="text" id="login-user" placeholder="tu@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="login-pass" placeholder="••••••••" />
+      </div>
+      <div class="login-roles">
+        <p>Modo demo:</p>
+        <button class="btn-role" onclick="AuthModule.loginAs('player')"><i class="fas fa-user"></i> Jugador</button>
+        <button class="btn-role admin" onclick="AuthModule.loginAs('admin')"><i class="fas fa-crown"></i> Admin</button>
+      </div>
+      <button class="btn-primary full-width" onclick="AuthModule.loginAs('player')">Entrar</button>
+    </div>
+  </div>
+
+  <!-- ====== SIDEBAR ====== -->
+  <div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon"><i class="fas fa-bolt"></i></span>
+      <span class="logo-text">Cyber<span class="logo-accent">Arena</span></span>
+    </div>
+    <div class="sidebar-user" id="sidebar-user-info">
+      <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+      <div>
+        <div class="sidebar-username" id="sidebar-username">Invitado</div>
+        <div class="sidebar-role" id="sidebar-role">— sin sesión —</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="home" onclick="navigate('home')">
+        <i class="fas fa-home"></i><span>Inicio</span>
+      </a>
+      <a href="#" class="nav-item" data-section="tournaments" onclick="navigate('tournaments')">
+        <i class="fas fa-trophy"></i><span>Torneos</span>
+      </a>
+      <a href="#" class="nav-item" data-section="calendar" onclick="navigate('calendar')">
+        <i class="fas fa-calendar-alt"></i><span>Calendario</span>
+      </a>
+      <a href="#" class="nav-item" data-section="matches" onclick="navigate('matches')">
+        <i class="fas fa-gamepad"></i><span>Partidas</span>
+      </a>
+      <a href="#" class="nav-item" data-section="rankings" onclick="navigate('rankings')">
+        <i class="fas fa-chart-bar"></i><span>Rankings</span>
+      </a>
+      <a href="#" class="nav-item" data-section="teams" onclick="navigate('teams')">
+        <i class="fas fa-users"></i><span>Equipos</span>
+      </a>
+      <a href="#" class="nav-item" data-section="rewards" onclick="navigate('rewards')">
+        <i class="fas fa-gift"></i><span>Recompensas</span>
+      </a>
+      <a href="#" class="nav-item" data-section="parking" onclick="navigate('parking')">
+        <i class="fas fa-car"></i><span>Estacionamiento</span>
+      </a>
+      <a href="#" class="nav-item" data-section="seats" onclick="navigate('seats')">
+        <i class="fas fa-desktop"></i><span>Puestos Gamer</span>
+      </a>
+      <a href="#" class="nav-item" data-section="chat" onclick="navigate('chat')">
+        <i class="fas fa-comments"></i><span>Chat</span>
+        <span class="nav-badge">3</span>
+      </a>
+      <a href="#" class="nav-item" data-section="profile" onclick="navigate('profile')">
+        <i class="fas fa-user-circle"></i><span>Perfil</span>
+      </a>
+      <a href="#" class="nav-item admin-only hidden" data-section="admin" onclick="navigate('admin')">
+        <i class="fas fa-crown"></i><span>Admin</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn-login-sidebar" id="sidebar-login-btn" onclick="openModal('modal-login')">
+        <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+      </button>
+      <button class="btn-logout-sidebar hidden" id="sidebar-logout-btn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- ====== TOPBAR ====== -->
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    <div class="topbar-brand">
+      <i class="fas fa-bolt"></i> CyberArena
+    </div>
+    <div class="topbar-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="global-search" placeholder="Buscar jugadores, torneos..." oninput="globalSearch(this.value)" />
+      <div id="search-results" class="search-dropdown hidden"></div>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="navigate('rewards')" title="Recompensas"><i class="fas fa-gift"></i></button>
+      <button class="topbar-btn notif" onclick="toggleNotifications()" title="Notificaciones">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <div id="notif-panel" class="notif-panel hidden"></div>
+      <button class="topbar-avatar" id="topbar-avatar" onclick="openModal('modal-login')">?</button>
+    </div>
+  </header>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="main-content" id="main-content">
+    <!-- ===== HOME ===== -->
+    <section id="section-home" class="section active">
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-bg">
+          <div class="hero-grid"></div>
+          <div class="hero-glow pink"></div>
+          <div class="hero-glow blue"></div>
+          <div class="hero-particles" id="particles"></div>
+        </div>
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-fire"></i> TEMPORADA 2025 EN VIVO</div>
+          <h1 class="hero-title">DOMINA LA<br /><span class="gradient-text">ARENA DIGITAL</span></h1>
+          <p class="hero-sub">Compite en torneos de alto nivel, asciende en los rankings y gana premios reales. La plataforma eSports más avanzada de Latinoamérica.</p>
+          <div class="hero-actions">
+            <button class="btn-primary btn-large" onclick="navigate('tournaments')">
+              <i class="fas fa-rocket"></i> Unirse Ahora
+            </button>
+            <button class="btn-outline btn-large" onclick="navigate('tournaments')">
+              <i class="fas fa-trophy"></i> Ver Torneos
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat"><span class="hstat-num" id="hs-tournaments">0</span><span class="hstat-label">Torneos</span></div>
+            <div class="hstat-divider"></div>
+            <div class="hstat"><span class="hstat-num" id="hs-players">0</span><span class="hstat-label">Jugadores</span></div>
+            <div class="hstat-divider"></div>
+            <div class="hstat"><span class="hstat-num" id="hs-prize">$0</span><span class="hstat-label">En premios</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-float">
+            <div class="hcf-badge live"><span class="pulse-dot"></span>EN VIVO</div>
+            <div class="hcf-game">⚡ VALORANT CUP</div>
+            <div class="hcf-prize">$10,000</div>
+            <div class="hcf-players"><i class="fas fa-users"></i> 28/32 jugadores</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid" id="home-stats-grid"></div>
+
+      <!-- Featured Tournaments -->
+      <div class="section-header">
+        <h2 class="section-title"><i class="fas fa-fire"></i> Torneos Destacados</h2>
+        <button class="btn-text" onclick="navigate('tournaments')">Ver todos <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="tournaments-grid" id="home-tournaments-grid"></div>
+
+      <!-- Top Players -->
+      <div class="section-header" style="margin-top:3rem">
+        <h2 class="section-title"><i class="fas fa-crown"></i> Top Jugadores</h2>
+        <button class="btn-text" onclick="navigate('rankings')">Ver ranking <i class="fas fa-arrow-right"></i></button>
+      </div>
+      <div class="top-players-row" id="home-top-players"></div>
+    </section>
+
+    <!-- ===== TOURNAMENTS ===== -->
+    <section id="section-tournaments" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-trophy"></i> Torneos</h1>
+        <div class="page-actions">
+          <div class="filter-bar">
+            <button class="filter-btn active" onclick="TournamentsModule.filterTournaments('all', this)">Todos</button>
+            <button class="filter-btn" onclick="TournamentsModule.filterTournaments('open', this)">Abiertos</button>
+            <button class="filter-btn" onclick="TournamentsModule.filterTournaments('live', this)">En Vivo</button>
+            <button class="filter-btn" onclick="TournamentsModule.filterTournaments('finished', this)">Finalizados</button>
+          </div>
+          <button class="btn-primary admin-only hidden" onclick="openModal('modal-create-tournament')">
+            <i class="fas fa-plus"></i> Crear Torneo
+          </button>
+        </div>
+      </div>
+      <div class="game-filter" id="game-filter"></div>
+      <div class="tournaments-grid full" id="tournaments-grid"></div>
+    </section>
+
+    <!-- ===== CALENDAR ===== -->
+    <section id="section-calendar" class="section hidden">
+      <div class="calendar-module-container">
+        <div class="page-header">
+          <h1 class="page-title"><i class="fas fa-calendar-alt"></i> Calendario de Eventos</h1>
+          <p class="page-subtitle">Gestiona tus torneos, entrenamientos y actividades de la arena.</p>
+        </div>
+        
+        <div id="cal-stats-region"></div>
+        
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <div class="calendar-month-year" id="cal-month-year"></div>
+            <div class="calendar-nav">
+              <button class="cal-nav-btn" id="btn-prev" title="Mes anterior"><i class="fas fa-chevron-left"></i></button>
+              <button class="cal-nav-btn today-btn" id="btn-today">● Hoy</button>
+              <button class="cal-nav-btn" id="btn-next" title="Mes siguiente"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+          
+          <div id="cal-filters-region"></div>
+          
+          <div id="cal-grid-wrapper" class="calendar-grid-wrapper">
+            <div class="calendar-weekdays">
+              <div class="weekday-label">Lun</div>
+              <div class="weekday-label">Mar</div>
+              <div class="weekday-label">Mié</div>
+              <div class="weekday-label">Jue</div>
+              <div class="weekday-label">Vie</div>
+              <div class="weekday-label weekend">Sáb</div>
+              <div class="weekday-label weekend">Dom</div>
+            </div>
+            <div class="calendar-grid" id="cal-grid"></div>
+          </div>
+          
+          <div id="selected-date-region"></div>
+          <div id="cal-error-region"></div>
+          <div id="cal-legend-region"></div>
+        </div>
+        
+        <div id="cal-upcoming-region" class="upcoming-section"></div>
+      </div>
+    </section>
+
+    <!-- ===== MATCHES ===== -->
+    <section id="section-matches" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-gamepad"></i> Partidas & Brackets</h1>
+      </div>
+      <div class="bracket-selector" id="bracket-selector"></div>
+      <div class="bracket-container" id="bracket-container"></div>
+    </section>
+
+    <!-- ===== RANKINGS ===== -->
+    <section id="section-rankings" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-chart-bar"></i> Rankings Globales</h1>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="RankingsModule.filterRankings('global', this)">Global</button>
+          <button class="filter-btn" onclick="RankingsModule.filterRankings('valorant', this)">Valorant</button>
+          <button class="filter-btn" onclick="RankingsModule.filterRankings('cs2', this)">CS2</button>
+          <button class="filter-btn" onclick="RankingsModule.filterRankings('lol', this)">LoL</button>
+        </div>
+      </div>
+      <div class="rankings-podium" id="rankings-podium"></div>
+      <div class="rankings-table-wrap">
+        <table class="rankings-table" id="rankings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Jugador</th>
+              <th>Equipo</th>
+              <th>Juego</th>
+              <th>Victorias</th>
+              <th>Puntos</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="rankings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== TEAMS ===== -->
+    <section id="section-teams" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-users"></i> Equipos</h1>
+      </div>
+      <div class="teams-grid" id="teams-grid"></div>
+    </section>
+
+    <!-- ===== REWARDS ===== -->
+    <section id="section-rewards" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-gift"></i> Recompensas</h1>
+      </div>
+      <div class="rewards-profile-card" id="rewards-xp-card"></div>
+      <div class="section-header"><h2 class="section-title">Insignias</h2></div>
+      <div class="badges-grid" id="badges-grid"></div>
+      <div class="section-header" style="margin-top:2rem"><h2 class="section-title">Recompensas Disponibles</h2></div>
+      <div class="rewards-grid" id="rewards-grid"></div>
+    </section>
+
+    <!-- ===== PARKING ===== -->
+    <section id="section-parking" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-car"></i> Estacionamiento Inteligente</h1>
+      </div>
+      <div class="parking-legend">
+        <span class="legend-item"><span class="legend-dot green"></span>Libre</span>
+        <span class="legend-item"><span class="legend-dot red"></span>Ocupado</span>
+        <span class="legend-item"><span class="legend-dot yellow"></span>Reservado</span>
+      </div>
+      <div class="parking-stats" id="parking-stats"></div>
+      <div class="parking-map" id="parking-map"></div>
+    </section>
+
+    <!-- ===== SEATS ===== -->
+    <section id="section-seats" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-desktop"></i> Puestos Gamer</h1>
+      </div>
+      <div class="seats-legend">
+        <span class="legend-item"><span class="legend-dot green"></span>Disponible</span>
+        <span class="legend-item"><span class="legend-dot red"></span>En uso</span>
+        <span class="legend-item"><span class="legend-dot yellow"></span>Reservado</span>
+      </div>
+      <div class="seats-tabs">
+        <button class="seats-tab active" onclick="SeatsModule.filterSeats('pc', this)"><i class="fas fa-desktop"></i> PCs</button>
+        <button class="seats-tab" onclick="SeatsModule.filterSeats('console', this)"><i class="fas fa-gamepad"></i> Consolas</button>
+        <button class="seats-tab" onclick="SeatsModule.filterSeats('booth', this)"><i class="fas fa-cube"></i> Cabinas VIP</button>
+      </div>
+      <div class="seats-map" id="seats-map"></div>
+    </section>
+
+    <!-- ===== CHAT ===== -->
+    <section id="section-chat" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-comments"></i> Chat Gamer</h1>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-sidebar">
+          <div class="chat-search"><input type="text" placeholder="Buscar chats..." /></div>
+          <div class="chat-list" id="chat-list"></div>
+        </div>
+        <div class="chat-main">
+          <div class="chat-header" id="chat-header"></div>
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-bar">
+            <div class="emoji-bar">
+              <button onclick="ChatModule.insertEmoji('😂')">😂</button>
+              <button onclick="ChatModule.insertEmoji('🎮')">🎮</button>
+              <button onclick="ChatModule.insertEmoji('🔥')">🔥</button>
+              <button onclick="ChatModule.insertEmoji('👑')">👑</button>
+              <button onclick="ChatModule.insertEmoji('⚡')">⚡</button>
+              <button onclick="ChatModule.insertEmoji('💀')">💀</button>
+              <button onclick="ChatModule.insertEmoji('🏆')">🏆</button>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter') ChatModule.sendChatMessage()" />
+              <button class="btn-primary" onclick="ChatModule.sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROFILE ===== -->
+    <section id="section-profile" class="section hidden">
+      <div class="profile-layout">
+        <div class="profile-sidebar">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-avatar">?</div>
+            <div class="profile-level-badge" id="profile-level">1</div>
+          </div>
+          <h2 class="profile-name" id="profile-name">Invitado</h2>
+          <div class="profile-role-badge" id="profile-role-badge">Jugador</div>
+          <div class="profile-xp-bar">
+            <div class="xp-label"><span>XP</span><span id="profile-xp-val">0 / 1000</span></div>
+            <div class="xp-track"><div class="xp-fill" id="profile-xp-fill" style="width:0%"></div></div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn-outline" onclick="openModal('modal-report')"><i class="fas fa-flag"></i> Reportar</button>
+            <button class="btn-primary" onclick="navigate('rewards')"><i class="fas fa-gift"></i> Recompensas</button>
+          </div>
+        </div>
+        <div class="profile-main">
+          <div class="profile-stats-grid" id="profile-stats-grid"></div>
+          <div class="profile-games-section">
+            <h3>Juegos Favoritos</h3>
+            <div class="profile-games" id="profile-games"></div>
+          </div>
+          <div class="profile-recent">
+            <h3>Partidas Recientes</h3>
+            <div id="profile-recent-matches"></div>
+          </div>
+          <div class="profile-badges-mini">
+            <h3>Insignias</h3>
+            <div id="profile-badges-mini"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADMIN ===== -->
+    <section id="section-admin" class="section hidden">
+      <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-crown"></i> Panel de Administración</h1>
+        <span class="admin-badge-label"><i class="fas fa-shield-alt"></i> ADMIN</span>
+      </div>
+      <div class="admin-stats-grid" id="admin-stats-grid"></div>
+      <div class="admin-layout">
+        <div class="admin-col">
+          <div class="admin-card">
+            <h3><i class="fas fa-chart-line"></i> Actividad Reciente</h3>
+            <div class="admin-activity" id="admin-activity"></div>
+          </div>
+          <div class="admin-card">
+            <h3><i class="fas fa-trophy"></i> Gestión de Torneos</h3>
+            <button class="btn-primary mb-1" onclick="openModal('modal-create-tournament')"><i class="fas fa-plus"></i> Nuevo Torneo</button>
+            <div id="admin-tournaments-list"></div>
+          </div>
+        </div>
+        <div class="admin-col">
+          <div class="admin-card">
+            <h3><i class="fas fa-flag"></i> Reportes Pendientes</h3>
+            <div id="admin-reports-list"></div>
+          </div>
+          <div class="admin-card">
+            <h3><i class="fas fa-users"></i> Usuarios Registrados</h3>
+            <div class="admin-user-search">
+              <input type="text" placeholder="Buscar usuario..." oninput="AdminModule.adminSearchUser(this.value)" />
+            </div>
+            <div id="admin-users-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revenue Chart -->
+      <div class="admin-card mt-2">
+        <h3><i class="fas fa-dollar-sign"></i> Ingresos Simulados</h3>
+        <div class="revenue-chart" id="revenue-chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- JS Scripts -->
+  <script src="shared/components/components.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/router.js"></script>
+  
+  <!-- Módulos JS -->
+  <script src="modules/home/home.js"></script>
+  <script src="modules/auth/auth.js"></script>
+  <script src="modules/tournaments/tournaments.js"></script>
+  <script src="modules/calendar/calendar.js"></script>
+  <script src="modules/rewards/rewards.js"></script>
+  <script src="modules/profile/profile.js"></script>
+  <script src="modules/admin/admin.js"></script>
+  <script src="modules/chat/chat.js"></script>
+  <script src="modules/seats/seats.js"></script>
+  <script src="modules/parking/parking.js"></script>
+  <script src="modules/matches/matches.js"></script>
+  <script src="modules/rankings/rankings.js"></script>
+  <script src="modules/teams/teams.js"></script>
+  
+  <!-- Loader final -->
+  <script src="js/loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* =============== RANKINGS =============== */
+.rankings-podium {
+  display: flex; align-items: flex-end; justify-content: center;
+  gap: 12px; margin-bottom: 36px;
+}
+.podium-place {
+  text-align: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px 0;
+  min-width: 140px;
+  position: relative;
+  overflow: hidden;
+}
+.podium-place.first {
+  min-height: 180px;
+  border-color: rgba(255,215,0,0.4);
+  box-shadow: 0 0 30px rgba(255,215,0,0.12);
+}
+.podium-place.second { min-height: 150px; }
+.podium-place.third { min-height: 130px; }
+.podium-crown {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 8px;
+}
+.podium-avatar {
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--blue));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900; font-size: 1.3rem;
+  margin: 0 auto 10px;
+}
+.podium-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+.podium-pts { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: var(--pink); margin-bottom: 16px; }
+.podium-bar {
+  height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 900;
+  font-family: 'Orbitron', sans-serif;
+}
+.podium-place.first .podium-bar { background: linear-gradient(90deg, var(--yellow), #ffaa00); color: var(--dark); }
+.podium-place.second .podium-bar { background: linear-gradient(90deg, #aaa, #ccc); color: var(--dark); }
+.podium-place.third .podium-bar { background: linear-gradient(90deg, #cd7f32, #a0522d); color: white; }
+.rankings-table-wrap { overflow-x: auto; }
+.rankings-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.rankings-table thead tr {
+  background: rgba(255,92,186,0.08);
+  border-bottom: 1px solid var(--glass-border);
+}
+.rankings-table th {
+  padding: 14px 18px;
+  text-align: left;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+.rankings-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.92rem;
+}
+.rankings-table tbody tr:hover { background: var(--glass); }
+.rank-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900; font-size: 0.8rem;
+}
+.rank-1 { background: rgba(255,215,0,0.2); color: var(--yellow); }
+.rank-2 { background: rgba(192,192,192,0.2); color: #ccc; }
+.rank-3 { background: rgba(205,127,50,0.2); color: #cd7f32; }
+.rank-other { background: var(--glass); color: var(--text-dim); }
+.player-cell { display: flex; align-items: center; gap: 10px; }
+.player-cell-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--blue));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* =============== RESPONSIVE RANKINGS =============== */
+@media (max-width: 768px) {
+  .rankings-podium { flex-direction: column; align-items: center; }
+  .podium-place { min-height: auto !important; min-width: 200px; }
+}

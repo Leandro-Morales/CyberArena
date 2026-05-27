@@ -1,0 +1,39 @@
+<section id="section-admin" class="section hidden">
+  <div class="page-header">
+    <h1 class="page-title"><i class="fas fa-crown"></i> Panel de Administración</h1>
+    <span class="admin-badge-label"><i class="fas fa-shield-alt"></i> ADMIN</span>
+  </div>
+  <div class="admin-stats-grid" id="admin-stats-grid"></div>
+  <div class="admin-layout">
+    <div class="admin-col">
+      <div class="admin-card">
+        <h3><i class="fas fa-chart-line"></i> Actividad Reciente</h3>
+        <div class="admin-activity" id="admin-activity"></div>
+      </div>
+      <div class="admin-card">
+        <h3><i class="fas fa-trophy"></i> Gestión de Torneos</h3>
+        <button class="btn-primary mb-1" onclick="openModal('modal-create-tournament')"><i class="fas fa-plus"></i> Nuevo Torneo</button>
+        <div id="admin-tournaments-list"></div>
+      </div>
+    </div>
+    <div class="admin-col">
+      <div class="admin-card">
+        <h3><i class="fas fa-flag"></i> Reportes Pendientes</h3>
+        <div id="admin-reports-list"></div>
+      </div>
+      <div class="admin-card">
+        <h3><i class="fas fa-users"></i> Usuarios Registrados</h3>
+        <div class="admin-user-search">
+          <input type="text" placeholder="Buscar usuario..." oninput="AdminModule.adminSearchUser(this.value)" />
+        </div>
+        <div id="admin-users-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revenue Chart -->
+  <div class="admin-card mt-2">
+    <h3><i class="fas fa-dollar-sign"></i> Ingresos Simulados</h3>
+    <div class="revenue-chart" id="revenue-chart"></div>
+  </div>
+</section>

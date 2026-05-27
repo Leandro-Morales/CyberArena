@@ -1,0 +1,16 @@
+<section id="section-seats" class="section hidden">
+  <div class="page-header">
+    <h1 class="page-title"><i class="fas fa-desktop"></i> Puestos Gamer</h1>
+  </div>
+  <div class="seats-legend">
+    <span class="legend-item"><span class="legend-dot green"></span>Disponible</span>
+    <span class="legend-item"><span class="legend-dot red"></span>En uso</span>
+    <span class="legend-item"><span class="legend-dot yellow"></span>Reservado</span>
+  </div>
+  <div class="seats-tabs">
+    <button class="seats-tab active" onclick="SeatsModule.filterSeats('pc', this)"><i class="fas fa-desktop"></i> PCs</button>
+    <button class="seats-tab" onclick="SeatsModule.filterSeats('console', this)"><i class="fas fa-gamepad"></i> Consolas</button>
+    <button class="seats-tab" onclick="SeatsModule.filterSeats('booth', this)"><i class="fas fa-cube"></i> Cabinas VIP</button>
+  </div>
+  <div class="seats-map" id="seats-map"></div>
+</section>
