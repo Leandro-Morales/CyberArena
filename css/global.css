@@ -225,6 +225,13 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
 /* (Commonly used across multiple modules) */
 
 /* Tournament Cards (used in Home, Tournaments, Admin) */
+
+/* Este es el contenedor padre que agrupa las tarjetas */
+.tournaments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Aquí le decimos que sean 3 columnas iguales */
+  gap: 20px; /* El espacio entre cada tarjeta */
+}
 .tournament-card {
   background: var(--glass);
   border: 1px solid var(--glass-border);
@@ -336,3 +343,4 @@ h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
   display: flex; align-items: center; gap: 10px;
 }
 .section-title i { color: var(--pink); }
+

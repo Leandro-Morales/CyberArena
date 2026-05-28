@@ -3,31 +3,37 @@
     <h1 class="page-title"><i class="fas fa-crown"></i> Panel de Administración</h1>
     <span class="admin-badge-label"><i class="fas fa-shield-alt"></i> ADMIN</span>
   </div>
+  
   <div class="admin-stats-grid" id="admin-stats-grid"></div>
-  <div class="admin-layout">
-    <div class="admin-col">
-      <div class="admin-card">
-        <h3><i class="fas fa-chart-line"></i> Actividad Reciente</h3>
-        <div class="admin-activity" id="admin-activity"></div>
-      </div>
-      <div class="admin-card">
-        <h3><i class="fas fa-trophy"></i> Gestión de Torneos</h3>
-        <button class="btn-primary mb-1" onclick="openModal('modal-create-tournament')"><i class="fas fa-plus"></i> Nuevo Torneo</button>
-        <div id="admin-tournaments-list"></div>
-      </div>
+  
+  <!-- Grid 2x2 -->
+  <div class="admin-grid-2x2">
+    <!-- Tarjeta 1: Actividad Reciente -->
+    <div class="admin-card">
+      <h3><i class="fas fa-chart-line"></i> Actividad Reciente</h3>
+      <div class="admin-activity" id="admin-activity"></div>
     </div>
-    <div class="admin-col">
-      <div class="admin-card">
-        <h3><i class="fas fa-flag"></i> Reportes Pendientes</h3>
-        <div id="admin-reports-list"></div>
+
+    <!-- Tarjeta 2: Gestión de Torneos -->
+    <div class="admin-card">
+      <h3><i class="fas fa-trophy"></i> Gestión de Torneos</h3>
+      <button class="btn-primary mb-1" onclick="openModal('modal-create-tournament')"><i class="fas fa-plus"></i> Nuevo Torneo</button>
+      <div id="admin-tournaments-list"></div>
+    </div>
+
+    <!-- Tarjeta 3: Reportes Pendientes -->
+    <div class="admin-card">
+      <h3><i class="fas fa-flag"></i> Reportes Pendientes</h3>
+      <div id="admin-reports-list"></div>
+    </div>
+
+    <!-- Tarjeta 4: Usuarios Registrados -->
+    <div class="admin-card">
+      <h3><i class="fas fa-users"></i> Usuarios Registrados</h3>
+      <div class="admin-user-search">
+        <input type="text" placeholder="Buscar usuario..." oninput="AdminModule.adminSearchUser(this.value)" />
       </div>
-      <div class="admin-card">
-        <h3><i class="fas fa-users"></i> Usuarios Registrados</h3>
-        <div class="admin-user-search">
-          <input type="text" placeholder="Buscar usuario..." oninput="AdminModule.adminSearchUser(this.value)" />
-        </div>
-        <div id="admin-users-list"></div>
-      </div>
+      <div id="admin-users-list"></div>
     </div>
   </div>
 
